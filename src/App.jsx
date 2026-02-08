@@ -6,8 +6,10 @@ import ListTodos from './components/ListTodos';
 
 export default function App() {
   const [data, setData] = useState([])
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    setLoading(true)
     onSnapshot(collection(db, "todos"), (querySnapshot) => {
       let todos = []
       querySnapshot.forEach((doc) => {
@@ -15,6 +17,7 @@ export default function App() {
       });
       todos.sort((a, b) => a.create_at - b.create_at)
       setData(todos)
+      setLoading(false)
     });
   }, [])
 
@@ -28,7 +31,7 @@ export default function App() {
       </h1>
 
       <TodoInput />
-      <ListTodos data={data} />
+      <ListTodos loading={loading} data={data} />
     </div>
   )
 }
